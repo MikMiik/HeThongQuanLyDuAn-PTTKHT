@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LogIn } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { Badge } from "@/components/ui/badge";
+import { ThemeMenu } from "@/components/layout/ThemeMenu";
 
 export function Header() {
   const user = useAuthStore((state) => state.user);
@@ -15,6 +16,7 @@ export function Header() {
       </span>
 
       <div className="flex items-center gap-3">
+        <ThemeMenu />
         {user ? (
           <>
             <span className="text-sm font-medium">{user.hoTen}</span>
