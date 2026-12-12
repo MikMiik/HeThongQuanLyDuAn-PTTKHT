@@ -64,6 +64,14 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Auto-apply EF Core Migrations & Seed initial data
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<QldaDbContext>();
+    await db.Database.MigrateAsync();
+    await DbSeeder.SeedAsync(db);
+}
+
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())

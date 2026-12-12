@@ -28,7 +28,7 @@ public class HealthController : ControllerBase
         }
 
         var tableCount = await _db.Database
-            .SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM information_schema.tables WHERE table_schema = DATABASE()")
+            .SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name <> '__EFMigrationsHistory'")
             .SingleAsync(cancellationToken);
 
         var accountCount = await _db.TaiKhoans.CountAsync(cancellationToken);

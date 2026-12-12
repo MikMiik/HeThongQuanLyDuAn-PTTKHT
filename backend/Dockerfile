@@ -11,7 +11,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
 
 COPY --from=build /app/publish ./
-ENV ASPNETCORE_URLS=http://+:5001
+USER $APP_UID
 EXPOSE 5001
 
 ENTRYPOINT ["dotnet", "QldaApi.dll"]

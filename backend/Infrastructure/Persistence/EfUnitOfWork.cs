@@ -49,4 +49,13 @@ public class EfUnitOfWork : IUnitOfWork
     {
         _transaction?.Dispose();
     }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_transaction is not null)
+        {
+            await _transaction.DisposeAsync();
+            _transaction = null;
+        }
+    }
 }
