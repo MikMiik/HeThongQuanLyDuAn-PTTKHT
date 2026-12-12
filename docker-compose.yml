@@ -1,0 +1,72 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: qlda_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-qlda_root_pass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-qlda_dautucong}
+      MYSQL_USER: ${MYSQL_USER:-qlda_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-qlda_pass}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${MYSQL_PORT:-5306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-qlda_root_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - qlda_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: qlda_backend
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5001
+      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=${MYSQL_DATABASE:-qlda_dautucong};User=${MYSQL_USER:-qlda_user};Password=${MYSQL_PASSWORD:-qlda_pass};CharSet=utf8mb4;"
+      Jwt__Secret: ${JWT_SECRET:-QldaDauTuCong_SuperSecretKey_Min32Chars_2026!}
+      Jwt__Issuer: ${JWT_ISSUER:-QldaApi}
+      Jwt__Audience: ${JWT_AUDIENCE:-QldaWeb}
+      Cors__AllowedOrigins__0: "http://localhost:${FRONTEND_PORT:-5000}"
+    ports:
+      - "${API_PORT:-5001}:5001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - qlda_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5001}
+    container_name: qlda_frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5001}
+      INTERNAL_API_URL: http://backend:5001
+    ports:
+      - "${FRONTEND_PORT:-5000}:5000"
+    depends_on:
+      - backend
+    networks:
+      - qlda_net
+
+volumes:
+  mysql_data:
+
+networks:
+  qlda_net:
+    driver: bridge
