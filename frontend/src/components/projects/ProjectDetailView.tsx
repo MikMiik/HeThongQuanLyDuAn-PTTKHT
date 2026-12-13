@@ -44,6 +44,7 @@ import { Modal } from "@/components/ui/modal";
 import { Select } from "@/components/ui/select";
 import { ContractsSection } from "@/components/contracts/ContractsSection";
 import { ConstructionWorkspace } from "@/components/construction/ConstructionWorkspace";
+import { FinanceWorkspace } from "@/components/finance/FinanceWorkspace";
 import { cn } from "@/lib/utils";
 
 type DetailTab = "overview" | "contracts" | "construction" | "finance";
@@ -521,11 +522,10 @@ export function ProjectDetailView({ projectId }: ProjectDetailViewProps) {
       )}
 
       {tab === "finance" && (
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Kế hoạch vốn năm và giải ngân sẽ được kích hoạt ở Phase 5.
-          </CardContent>
-        </Card>
+        <FinanceWorkspace
+          projectId={project.maDuAn}
+          onChanged={() => setReloadKey((k) => k + 1)}
+        />
       )}
 
       <Modal

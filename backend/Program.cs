@@ -10,6 +10,7 @@ using Microsoft.OpenApi.Models;
 using QldaApi.Application.Common;
 using QldaApi.Application.Subsystems.AccountAuth;
 using QldaApi.Application.Subsystems.Construction;
+using QldaApi.Application.Subsystems.Finance;
 using QldaApi.Application.Subsystems.HR;
 using QldaApi.Application.Subsystems.PartnerContract;
 using QldaApi.Application.Subsystems.Project;
@@ -74,15 +75,16 @@ builder.Services.AddDbContext<QldaDbContext>(options =>
 builder.Services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
 builder.Services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
-// Security & Subsystems (F1, F2, F4, F5, F6)
+// Security & Subsystems (F1, F2, F3, F4, F5, F6)
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IHRService, HRService>();
 builder.Services.AddScoped<IPartnerService, PartnerService>();
 builder.Services.AddScoped<IContractService, ContractService>();
 builder.Services.AddScoped<IConstructionService, ConstructionService>();
+builder.Services.AddScoped<IFinanceService, FinanceService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
-builder.Services.AddScoped<ICompletionValidator, DefaultCompletionValidator>();
+builder.Services.AddScoped<ICompletionValidator, CompletionValidator>();
 
 // JWT Authentication
 var jwtSecret = builder.Configuration["Jwt:Secret"] ?? "QldaDauTuCong_SuperSecretKey_Min32Chars_2026!";

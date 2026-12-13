@@ -75,7 +75,54 @@ namespace QldaApi.Application.Subsystems.Project
 
 namespace QldaApi.Application.Subsystems.Finance
 {
-    public interface IFinanceService { }
+    public interface IFinanceService
+    {
+        Task<IReadOnlyList<CapitalPlanDto>> GetCapitalPlansAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            string? maDuAn,
+            int? nam,
+            TrangThaiKHV? trangThai,
+            CancellationToken cancellationToken = default);
+        Task<CapitalPlanDto> CreateCapitalPlanAsync(
+            CreateCapitalPlanRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<CapitalPlanDto> UpdateCapitalPlanAsync(
+            string id,
+            UpdateCapitalPlanRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<CapitalPlanDto> UpdateCapitalPlanStatusAsync(
+            string id,
+            TrangThaiKHV targetStatus,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyList<EligibleAcceptanceDto>> GetEligibleAcceptancesAsync(
+            string maHopDong,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<DisbursementDto>> GetDisbursementsAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            string? maDuAn,
+            string? maHopDong,
+            string? maKeHoachVon,
+            TrangThaiGiaiNgan? trangThai,
+            CancellationToken cancellationToken = default);
+        Task<DisbursementDto> GetDisbursementByIdAsync(
+            string id,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<DisbursementDto> CreateDisbursementAsync(
+            CreateDisbursementRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<DisbursementDto> UpdateDisbursementStatusAsync(
+            string id,
+            TrangThaiGiaiNgan targetStatus,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+    }
 }
 
 namespace QldaApi.Application.Subsystems.PartnerContract
