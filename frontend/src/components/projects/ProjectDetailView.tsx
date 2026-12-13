@@ -42,6 +42,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { Select } from "@/components/ui/select";
+import { ContractsSection } from "@/components/contracts/ContractsSection";
+import { ConstructionWorkspace } from "@/components/construction/ConstructionWorkspace";
 import { cn } from "@/lib/utils";
 
 type DetailTab = "overview" | "contracts" | "construction" | "finance";
@@ -507,19 +509,15 @@ export function ProjectDetailView({ projectId }: ProjectDetailViewProps) {
       )}
 
       {tab === "contracts" && (
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Quản lý hợp đồng theo dự án sẽ được kích hoạt ở Phase 4.
-          </CardContent>
-        </Card>
+        <ContractsSection
+          projectId={project.maDuAn}
+          canSignInProject={project.canPlanCapitalAndSignContract}
+          onChanged={() => setReloadKey((k) => k + 1)}
+        />
       )}
 
       {tab === "construction" && (
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Hạng mục, nhật ký thi công và nghiệm thu sẽ được kích hoạt ở Phase 4.
-          </CardContent>
-        </Card>
+        <ConstructionWorkspace projectId={project.maDuAn} />
       )}
 
       {tab === "finance" && (

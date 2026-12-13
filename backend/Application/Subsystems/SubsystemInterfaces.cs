@@ -93,12 +93,88 @@ namespace QldaApi.Application.Subsystems.PartnerContract
         Task DeleteContractorAsync(string id, CancellationToken cancellationToken = default);
     }
 
-    public interface IContractService { }
+    public interface IContractService
+    {
+        Task<IReadOnlyList<ContractDto>> GetContractsAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            string? search,
+            string? maDuAn,
+            string? maNhaThau,
+            string? hanHopDong,
+            CancellationToken cancellationToken = default);
+        Task<ContractDto> CreateContractAsync(
+            CreateContractRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<ContractDto> UpdateContractAsync(
+            string id,
+            UpdateContractRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task DeleteContractAsync(
+            string id,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+    }
 }
 
 namespace QldaApi.Application.Subsystems.Construction
 {
-    public interface IConstructionService { }
+    public interface IConstructionService
+    {
+        Task<IReadOnlyList<WorkItemDto>> GetWorkItemsByContractAsync(
+            string maHopDong,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<WorkItemDto> CreateWorkItemAsync(
+            string maHopDong,
+            WorkItemRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<WorkItemDto> UpdateWorkItemAsync(
+            string maHopDong,
+            string maHangMuc,
+            WorkItemRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task DeleteWorkItemAsync(
+            string maHopDong,
+            string maHangMuc,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<WorkItemDto> UpdateWorkItemStatusAsync(
+            string maHangMuc,
+            TrangThaiHangMuc targetStatus,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<DailyLogDto>> GetDailyLogsAsync(
+            string maHangMuc,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<DailyLogDto> CreateDailyLogAsync(
+            string maHangMuc,
+            CreateDailyLogRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<AcceptanceDto>> GetAcceptancesAsync(
+            string maHangMuc,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<AcceptanceDto> CreateAcceptanceAsync(
+            string maHangMuc,
+            AcceptanceRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<AcceptanceDto> UpdateAcceptanceAsync(
+            string id,
+            AcceptanceRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task DeleteAcceptanceAsync(
+            string id,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+    }
 }
 
 namespace QldaApi.Application.Subsystems.HR

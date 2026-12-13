@@ -16,13 +16,14 @@ import {
   type InvestorFormValues,
 } from "@/schemas/partnerSchema";
 import SearchBar from "@/components/common/SearchBar";
+import { ContractsSection } from "@/components/contracts/ContractsSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { cn } from "@/lib/utils";
 
-type PartnerTab = "investors" | "contractors";
+type PartnerTab = "contracts" | "investors" | "contractors";
 
 export function PartnersManager() {
   const searchParams = useSearchParams();
@@ -30,7 +31,7 @@ export function PartnersManager() {
   const role = useAuthStore((state) => state.user?.vaiTroHeThong);
   const canManage = role === "TruongPhong";
 
-  const [tab, setTab] = useState<PartnerTab>("investors");
+  const [tab, setTab] = useState<PartnerTab>("contracts");
   const [investors, setInvestors] = useState<InvestorResponse[]>([]);
   const [contractors, setContractors] = useState<ContractorResponse[]>([]);
   const [loading, setLoading] = useState(true);
@@ -216,21 +217,33 @@ export function PartnersManager() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">Đối tác &amp; Hợp đồng</h1>
-        {canManage &&
-          (tab === "investors" ? (
-            <Button onClick={openCreateInvestor}>
-              <Plus className="size-4" />
-              <span>Thêm chủ đầu tư</span>
-            </Button>
-          ) : (
-            <Button onClick={openCreateContractor}>
-              <Plus className="size-4" />
-              <span>Thêm nhà thầu</span>
-            </Button>
-          ))}
+        {canManage && tab === "investors" && (
+          <Button onClick={openCreateInvestor}>
+            <Plus className="size-4" />
+            <span>Thêm chủ đầu tư</span>
+          </Button>
+        )}
+        {canManage && tab === "contractors" && (
+          <Button onClick={openCreateContractor}>
+            <Plus className="size-4" />
+            <span>Thêm nhà thầu</span>
+          </Button>
+        )}
       </div>
 
       <div className="flex items-center gap-2 border-b border-border">
+        <button
+          type="button"
+          onClick={() => setTab("contracts")}
+          className={cn(
+            "px-4 py-2 text-sm font-medium border-b-2 transition-colors",
+            tab === "contracts"
+              ? "border-primary text-primary"
+              : "border-transparent text-muted-foreground hover:text-foreground",
+          )}
+        >
+          Hợp đồng
+        </button>
         <button
           type="button"
           onClick={() => setTab("investors")}
@@ -257,16 +270,20 @@ export function PartnersManager() {
         </button>
       </div>
 
-      <SearchBar
-        placeholder={
-          tab === "investors"
-            ? "Tìm mã, tên chủ đầu tư, MST..."
-            : "Tìm mã, tên nhà thầu, MST, lĩnh vực..."
-        }
-        containerClassName="w-full sm:w-80"
-      />
+      {tab === "contracts" ? (
+        <ContractsSection />
+      ) : (
+        <>
+          <SearchBar
+            placeholder={
+              tab === "investors"
+                ? "Tìm mã, tên chủ đầu tư, MST..."
+                : "Tìm mã, tên nhà thầu, MST, lĩnh vực..."
+            }
+            containerClassName="w-full sm:w-80"
+          />
 
-      {tab === "investors" ? (
+          {tab === "investors" ? (
         <Card>
           <CardContent className="p-0 overflow-x-auto">
             <table className="w-full text-sm">
@@ -428,6 +445,8 @@ export function PartnersManager() {
             </table>
           </CardContent>
         </Card>
+      )}
+        </>
       )}
 
       <Modal
