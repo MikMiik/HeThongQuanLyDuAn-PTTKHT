@@ -12,12 +12,12 @@ public enum VaiTroHeThong
 public enum TrangThaiDuAn
 {
     ChuanBi,
+    DeXuat,
     LapKeHoach,
     PheDuyet,
     DangThucHien,
     TamDung,
     HoanThanh,
-    QuyetToan,
     DongDuAn
 }
 

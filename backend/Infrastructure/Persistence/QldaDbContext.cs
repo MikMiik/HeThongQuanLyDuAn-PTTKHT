@@ -113,7 +113,7 @@ public class QldaDbContext : DbContext
                 t.HasCheckConstraint("CK_DuAn_Von", "TongVonDuToan > 0");
                 t.HasCheckConstraint(
                     "CK_DuAn_TrangThai",
-                    "TrangThai IN ('ChuanBi','LapKeHoach','PheDuyet','DangThucHien','TamDung','HoanThanh','QuyetToan','DongDuAn')");
+                    "TrangThai IN ('ChuanBi','DeXuat','LapKeHoach','PheDuyet','DangThucHien','TamDung','HoanThanh','DongDuAn')");
             });
             e.HasKey(x => x.MaDuAn);
             e.Ignore(x => x.Id);

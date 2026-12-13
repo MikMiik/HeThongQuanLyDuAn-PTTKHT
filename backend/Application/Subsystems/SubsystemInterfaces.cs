@@ -29,7 +29,38 @@ namespace QldaApi.Application.Subsystems.AccountAuth
 
 namespace QldaApi.Application.Subsystems.Project
 {
-    public interface IProjectService { }
+    public interface IProjectService
+    {
+        Task<IReadOnlyList<ProjectListItemDto>> GetProjectsAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            string? search,
+            string? maChuDauTu,
+            int? nam,
+            TrangThaiDuAn? trangThai,
+            CancellationToken cancellationToken = default);
+        Task<ProjectDetailDto> GetProjectByIdAsync(
+            string id,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<ProjectDetailDto> CreateProjectAsync(
+            CreateProjectRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<ProjectDetailDto> UpdateProjectAsync(
+            string id,
+            UpdateProjectRequest request,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task DeleteProjectAsync(
+            string id,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<ProjectDetailDto> TransitionStatusAsync(
+            string id,
+            TrangThaiDuAn targetStatus,
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+    }
 
     /// <summary>
     /// DIP interface dinh nghia tai ProjectSubsystem (F2), cai dat boi FinanceSubsystem (F3)
@@ -49,6 +80,19 @@ namespace QldaApi.Application.Subsystems.Finance
 
 namespace QldaApi.Application.Subsystems.PartnerContract
 {
+    public interface IPartnerService
+    {
+        Task<IReadOnlyList<InvestorDto>> GetInvestorsAsync(string? search, CancellationToken cancellationToken = default);
+        Task<InvestorDto> CreateInvestorAsync(InvestorRequest request, CancellationToken cancellationToken = default);
+        Task<InvestorDto> UpdateInvestorAsync(string id, InvestorRequest request, CancellationToken cancellationToken = default);
+        Task DeleteInvestorAsync(string id, CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyList<ContractorDto>> GetContractorsAsync(string? search, CancellationToken cancellationToken = default);
+        Task<ContractorDto> CreateContractorAsync(ContractorRequest request, CancellationToken cancellationToken = default);
+        Task<ContractorDto> UpdateContractorAsync(string id, ContractorRequest request, CancellationToken cancellationToken = default);
+        Task DeleteContractorAsync(string id, CancellationToken cancellationToken = default);
+    }
+
     public interface IContractService { }
 }
 

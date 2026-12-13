@@ -139,7 +139,7 @@ namespace QldaApi.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_DuAn_Ngay", "NgayKetThuc >= NgayBatDau");
 
-                            t.HasCheckConstraint("CK_DuAn_TrangThai", "TrangThai IN ('ChuanBi','LapKeHoach','PheDuyet','DangThucHien','TamDung','HoanThanh','QuyetToan','DongDuAn')");
+                            t.HasCheckConstraint("CK_DuAn_TrangThai", "TrangThai IN ('ChuanBi','DeXuat','LapKeHoach','PheDuyet','DangThucHien','TamDung','HoanThanh','DongDuAn')");
 
                             t.HasCheckConstraint("CK_DuAn_Von", "TongVonDuToan > 0");
                         });

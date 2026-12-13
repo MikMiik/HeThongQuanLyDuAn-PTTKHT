@@ -1,5 +1,7 @@
 using QldaApi.Domain.Enums;
+using QldaApi.Domain.Exceptions;
 using QldaApi.Domain.Interfaces;
+using QldaApi.Domain.States;
 
 namespace QldaApi.Domain.Entities;
 
@@ -22,6 +24,46 @@ public class DuAn : IEntity
     public ICollection<PhanBo> PhanBos { get; set; } = new List<PhanBo>();
     public ICollection<KeHoachVon> KeHoachVons { get; set; } = new List<KeHoachVon>();
     public ICollection<HopDong> HopDongs { get; set; } = new List<HopDong>();
+
+    public IDuAnState GetState() => DuAnStateFactory.Create(TrangThai);
+
+    public bool ChoPhepChinhSua() => GetState().CanEdit();
+    public bool ChoPhepXoa() => GetState().CanDelete();
+    public bool ChoPhepLapKeHoachVaKyHD() => GetState().CanPlanCapitalAndSignContract();
+    public bool ChoPhepThiCongVaNghiemThu() => GetState().CanConstructAndAccept();
+    public bool ChoPhepGiaiNgan() => GetState().CanDisburse();
+    public bool ChoPhepCapNhatGiaiNgan() => GetState().CanUpdateDisbursementStatus();
+
+    public IReadOnlyList<TrangThaiDuAn> GetAllowedTransitions(VaiTroHeThong vaiTro)
+    {
+        var state = GetState();
+        return Enum.GetValues<TrangThaiDuAn>()
+            .Where(target => target != TrangThai && state.CanTransitionTo(target, vaiTro, duDieuKienHoanThanh: true))
+            .ToList();
+    }
+
+    public void ChuyenTrangThai(TrangThaiDuAn target, VaiTroHeThong vaiTro, bool duDieuKienHoanThanh)
+    {
+        var state = GetState();
+        if (!state.CanTransitionTo(target, vaiTro, duDieuKienHoanThanh))
+        {
+            if (TrangThai == TrangThaiDuAn.DangThucHien && target == TrangThaiDuAn.HoanThanh && vaiTro == VaiTroHeThong.LanhDao && !duDieuKienHoanThanh)
+                throw new DomainValidationException(
+                    "Project cannot be completed: requires at least 1 work item, 100% work items completed, and no pending disbursements.",
+                    400);
+
+            if (TrangThai == TrangThaiDuAn.TamDung && target == TrangThaiDuAn.DongDuAn && vaiTro == VaiTroHeThong.LanhDao && !duDieuKienHoanThanh)
+                throw new DomainValidationException(
+                    "Project cannot be closed while pending disbursements still exist.",
+                    400);
+
+            throw new DomainValidationException(
+                $"Transition from {TrangThai} to {target} is not allowed for role {vaiTro}.",
+                400);
+        }
+
+        TrangThai = target;
+    }
 }
 
 public class PhanBo : IEntity
