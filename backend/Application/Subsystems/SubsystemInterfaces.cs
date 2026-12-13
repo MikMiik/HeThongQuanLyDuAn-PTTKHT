@@ -250,5 +250,31 @@ namespace QldaApi.Application.Subsystems.HR
 
 namespace QldaApi.Application.Subsystems.Reporting
 {
-    public interface IReportService { }
+    public interface IReportService
+    {
+        Task<DashboardDto> GetDashboardAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<CapitalByInvestorDto>> GetCapitalByInvestorAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<QuarterlyDisbursementDto>> GetQuarterlyDisbursementAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            int year,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ProjectProgressReportDto>> GetProjectProgressAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            string? maChuDauTu,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<FailedWorkItemReportDto>> GetFailedWorkItemsAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ContractorCompletionReportDto>> GetContractorCompletionAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ExpiringContractReportDto>> GetExpiringContractsAsync(
+            QldaApi.Application.Common.CurrentUserInfo currentUser,
+            int days,
+            CancellationToken cancellationToken = default);
+    }
 }

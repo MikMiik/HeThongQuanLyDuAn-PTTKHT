@@ -14,6 +14,7 @@ using QldaApi.Application.Subsystems.Finance;
 using QldaApi.Application.Subsystems.HR;
 using QldaApi.Application.Subsystems.PartnerContract;
 using QldaApi.Application.Subsystems.Project;
+using QldaApi.Application.Subsystems.Reporting;
 using QldaApi.Domain.Interfaces;
 using QldaApi.Infrastructure.Persistence;
 using QldaApi.Infrastructure.Security;
@@ -75,7 +76,7 @@ builder.Services.AddDbContext<QldaDbContext>(options =>
 builder.Services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
 builder.Services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
-// Security & Subsystems (F1, F2, F3, F4, F5, F6)
+// Security & Subsystems (F1..F7)
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IHRService, HRService>();
@@ -85,6 +86,7 @@ builder.Services.AddScoped<IConstructionService, ConstructionService>();
 builder.Services.AddScoped<IFinanceService, FinanceService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<ICompletionValidator, CompletionValidator>();
+builder.Services.AddScoped<IReportService, ReportFacade>();
 
 // JWT Authentication
 var jwtSecret = builder.Configuration["Jwt:Secret"] ?? "QldaDauTuCong_SuperSecretKey_Min32Chars_2026!";
