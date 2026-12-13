@@ -11,9 +11,16 @@ export interface LoginResponse {
   user: AuthUserResponse;
 }
 
+export interface ChangePasswordPayload {
+  matKhauCu: string;
+  matKhauMoi: string;
+}
+
 const authService = {
   me: () => get<AuthUserResponse>("/api/auth/me"),
   login: (payload: LoginPayload) => post<LoginResponse>("/api/auth/login", payload),
+  changePassword: (payload: ChangePasswordPayload) =>
+    post<void>("/api/auth/change-password", payload),
   logout: () => post<void>("/api/auth/logout"),
 };
 

@@ -1,4 +1,5 @@
 import { ApiResponse } from "@/types/api";
+import { useAuthStore } from "@/store/authStore";
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
 
 const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
@@ -45,6 +46,13 @@ const request = async <T>(
     return response.data;
   } catch (error) {
     const axiosError = error as AxiosError<ApiResponse<T>>;
+    if (
+      axiosError.response?.status === 401 &&
+      typeof window !== "undefined" &&
+      !url.includes("/api/auth/login")
+    ) {
+      useAuthStore.getState().logout();
+    }
     if (axiosError.response?.data) {
       return axiosError.response.data;
     }
